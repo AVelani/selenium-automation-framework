@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    ExtentReports Configuration for OrangeHRM Automation Framework
+    
+    This configuration file customizes the appearance and behavior of ExtentReports
+    HTML reporting. It includes custom styling, report metadata, and chart configurations.
+    
+    Key Features:
+    - Custom report theme and styling
+    - Company branding and metadata
+    - Chart and graph configurations
+    - JavaScript customizations for enhanced functionality
+-->
+
+<extentreports>
+    
+    <!-- Report Configuration -->
+    <configuration>
+        
+        <!-- Report Theme Configuration -->
+        <theme>dark</theme>
+        
+        <!-- Report Title and Document Title -->
+        <reportName>OrangeHRM Automation Test Results</reportName>
+        <documentTitle>Selenium WebDriver Test Report</documentTitle>
+        
+        <!-- Encoding -->
+        <encoding>UTF-8</encoding>
+        
+        <!-- Protocol for report links (http or https) -->
+        <protocol>https</protocol>
+        
+        <!-- Time stamp format for report generation -->
+        <timeStampFormat>MMM dd, yyyy HH:mm:ss</timeStampFormat>
+        
+        <!-- Report file name -->
+        <reportName>ExtentReport</reportName>
+        
+        <!-- Enable/Disable offline mode -->
+        <offlineMode>true</offlineMode>
+        
+    </configuration>
+    
+    <!-- Custom CSS Styling -->
+    <styles>
+        <![CDATA[
+            /* Custom CSS for ExtentReports */
+            
+            /* Header styling */
+            .navbar-brand {
+                color: #ff6b35 !important;
+                font-weight: bold;
+                font-size: 1.5em;
+            }
+            
+            /* Custom colors for test status */
+            .test-pass {
+                color: #28a745 !important;
+            }
+            
+            .test-fail {
+                color: #dc3545 !important;
+            }
+            
+            .test-skip {
+                color: #ffc107 !important;
+            }
+            
+            /* Dashboard cards styling */
+            .card {
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            
+            /* Step-by-step execution styling */
+            .stepinfo {
+                background-color: #f8f9fa;
+                border-left: 4px solid #007bff;
+                padding: 10px;
+                margin: 5px 0;
+            }
+            
+            /* Screenshot styling */
+            .screenshot img {
+                max-width: 100%;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                margin: 10px 0;
+            }
+            
+            /* Test method styling */
+            .test-method {
+                background-color: #ffffff;
+                border: 1px solid #e9ecef;
+                border-radius: 5px;
+                padding: 15px;
+                margin: 10px 0;
+            }
+            
+            /* Custom button styling */
+            .btn-custom {
+                background-color: #ff6b35;
+                border-color: #ff6b35;
+                color: white;
+            }
+            
+            .btn-custom:hover {
+                background-color: #e55a2b;
+                border-color: #e55a2b;
+            }
+            
+            /* Progress bar styling */
+            .progress-bar {
+                background-color: #ff6b35;
+            }
+            
+            /* Footer styling */
+            .footer {
+                background-color: #343a40;
+                color: white;
+                text-align: center;
+                padding: 20px 0;
+                margin-top: 30px;
+            }
+        ]]>
+    </styles>
+    
+    <!-- Custom JavaScript -->
+    <scripts>
+        <![CDATA[
+            /* Custom JavaScript for enhanced functionality */
+            
+            $(document).ready(function() {
+                
+                // Add custom functionality when document is ready
+                console.log('ExtentReports customization loaded successfully');
+                
+                // Custom function to highlight failed tests
+                $('.test-fail').closest('.test').css('border-left', '5px solid #dc3545');
+                
+                // Custom function to add timestamps to test steps
+                $('.stepinfo').each(function() {
+                    var timestamp = new Date().toLocaleString();
+                    $(this).prepend('<small class="text-muted">[' + timestamp + '] </small>');
+                });
+                
+                // Custom function for screenshot handling
+                $('.screenshot img').click(function() {
+                    $(this).toggleClass('img-thumbnail');
+                });
+                
+                // Add tooltips to status indicators
+                $('[data-toggle="tooltip"]').tooltip();
+                
+                // Custom search functionality
+                $('#testSearch').on('keyup', function() {
+                    var value = $(this).val().toLowerCase();
+                    $('.test-method').filter(function() {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                    });
+                });
+                
+            });
+            
+            // Function to export test results
+            function exportResults() {
+                // Custom export functionality
+                console.log('Exporting test results...');
+            }
+            
+            // Function to refresh dashboard
+            function refreshDashboard() {
+                location.reload();
+            }
+            
+        ]]>
+    </scripts>
+    
+</extentreports>
